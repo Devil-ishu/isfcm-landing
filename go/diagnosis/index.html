@@ -57,8 +57,13 @@ section{padding:56px 0}
 h2.sec{font-size:clamp(26px,5.4vw,40px);text-align:center;margin-bottom:28px}
 
 /* warning bar */
-.warn{background:var(--red-deep);text-align:center;padding:12px 16px;font-weight:700;font-size:14px;line-height:1.4}
+.warn{background:var(--red-deep);text-align:center;padding:10px 16px;font-weight:700;font-size:14px;line-height:1.4}
 .warn b{color:var(--gold)}
+.warn summary{list-style:none;cursor:pointer}
+.warn summary::-webkit-details-marker{display:none}
+.warn summary::after{content:" ▾";color:var(--gold)}
+.warn[open] summary::after{content:" ▴"}
+.warn p{font-weight:500;font-size:13px;margin-top:6px;color:#f3d6d6}
 
 /* hero */
 .hero{padding:24px 0 48px}
@@ -71,6 +76,11 @@ h2.sec{font-size:clamp(26px,5.4vw,40px);text-align:center;margin-bottom:28px}
 .hero .sub::after{content:"";display:block;width:40%;height:4px;background:var(--gold);margin:8px auto 0;border-radius:2px}
 .hero p.lead{color:var(--fg-2);font-size:17px;margin-top:18px}
 .hero p.lead span{display:block}
+.hero .cta{margin-top:20px}
+.hero .from{margin-top:18px;font-family:'Roboto',sans-serif;font-weight:700;font-size:18px;color:#fff}
+.hero .from s{color:var(--muted);font-weight:500;margin-right:6px}
+.hero .from b{color:var(--gold)}
+@media (max-width:719px){.hero{padding:16px 0 40px}.hero .pill{display:none}.hero-text{order:-1}.hero-grid{gap:20px}.hero .sub{font-size:22px}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);background:#232121;border:1px solid var(--red);border-radius:12px;margin:32px auto 0;max-width:780px}
 .stat{padding:14px 8px;text-align:center;border-color:var(--red);border-style:solid;border-width:0}
 .stat:nth-child(odd){border-right-width:1px}
@@ -184,7 +194,9 @@ a.btn[data-cta]:hover,a.btn[data-cta]:active{animation-play-state:paused}
 
 .guar{margin:24px auto 0;max-width:900px;background:#e2e2e2;color:#111;border:3px solid var(--red);border-radius:28px;padding:24px 20px;display:grid;gap:16px;align-items:center;text-align:center}
 .guar img{width:100%;max-width:240px;margin:0 auto}
-.guar .tag{display:inline-block;background:var(--red);color:#fff;font-family:'Roboto',sans-serif;font-weight:700;font-size:22px;border-radius:8px;padding:4px 28px}
+.guar{cursor:pointer}
+.guar .tag{display:block;color:var(--red);font-family:'Roboto',sans-serif;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.guar .go{display:inline-block;margin-top:12px;color:var(--red);font-weight:700;text-decoration:underline}
 .guar h3{color:var(--red);font-size:clamp(26px,5.4vw,32px);margin:10px 0 14px}
 .guar p{font-size:16px;line-height:1.6}
 
@@ -261,7 +273,7 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
 </head>
 <body>
 
-<div class="warn"><b>WARNING:</b> Not Therapy. Not Motivation. This Is Dark Psychology — The Mechanics Of Influence And Perception Running Below Conscious Awareness.</div>
+<details class="warn"><summary><b>WARNING:</b> Not Therapy. Not Motivation.</summary><p>This Is Dark Psychology — The Mechanics Of Influence And Perception Running Below Conscious Awareness.</p></details>
 
 <!-- HERO -->
 <header class="hero">
@@ -272,6 +284,8 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
       <div class="hero-text">
         <h1 class="h"><span class="line">People Don't Ignore You By Accident.</span><span class="line"><span class="red">One Psychological Mistake</span> You Can't See.</span></h1>
         <div class="h sub">It's Deciding Your Deals, Your Team And Your Seat At The Table.</div>
+        <p class="from"><s>₹4,999</s>45-Min Private Diagnosis · You Pick: <b>₹499 / ₹999 / ₹1499</b></p>
+        <div class="cta" id="hero-cta"><a class="btn" data-cta="hero" href="https://rzp.io/rzp/56EghuV1">Secure My Slot →</a><small>Pay What You Believe It's Worth. <span class="green">Full Refund</span> If It Doesn't Shift You.</small></div>
         <p class="lead"><span>The Deal That Dies At "Let Me Think About It."</span><span>The Room That Defers To Someone Less Capable.</span><br><span>One Mechanism Behind Both.</span><span>In 45 Minutes I Find Yours — And Reverse It.</span></p>
       </div>
     </div>
@@ -281,7 +295,6 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
       <div class="stat"><b>150+</b><span>Founders &amp; CEO Trained</span></div>
       <div class="stat"><b>90%+</b><span>Success Rate</span></div>
     </div>
-    <div class="cta" id="hero-cta"><a class="btn" data-cta="hero" href="https://rzp.io/rzp/56EghuV1">Secure My Slot →</a><small>Pay What You Believe It's Worth. <span class="green">Full Refund</span> If It Doesn't Shift You.</small></div>
   </div>
 </header>
 
@@ -428,12 +441,13 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
       <p>Three Levels. Same 45 Minutes. Different Degrees Of Commitment.</p>
       <div class="tiers"><button type="button" class="tier" data-tier="499">₹499</button><button type="button" class="tier" data-tier="999">₹999</button><button type="button" class="tier" data-tier="1499">₹1499</button></div>
     </div>
-    <div class="guar">
+    <div class="guar" data-open="guarantee" role="button" tabindex="0" aria-label="Choose your level and secure your slot">
       <img src="/img/guarantee.webp" width="480" height="388" loading="lazy" alt="100% Guarantee seal">
       <div>
         <span class="tag">The Guarantee</span>
         <h3 class="h">You Decide The Price</h3>
         <p>Take The Call. If It Doesn't Shift Your Thinking, Ask For A Full Refund — No Questions, No Follow-Up, No Awkward Conversation. You Keep Everything You Learned.<br>That Risk Is Mine, Not Yours.</p>
+        <span class="go">Choose Your Level →</span>
       </div>
     </div>
     <div class="cta"><a class="btn" data-cta="pricing" href="https://rzp.io/rzp/56EghuV1">Secure My Slot →</a><small><span class="green">Full Refund</span> If It Doesn't Shift You.</small></div>
@@ -507,7 +521,7 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
       <label class="opt"><input type="radio" name="tier" value="1499"><b>₹1499</b><span>All In</span></label>
     </div>
     <label class="em-l" for="pay-email" style="display:block;font-size:13px;color:var(--muted)">Email For Your Booking Link</label>
-    <input type="email" id="pay-email" class="em-i" required autocomplete="email" inputmode="email" placeholder="you@company.com" style="width:100%;padding:12px 14px;margin:8px 0 12px;border-radius:8px;border:1px solid #444;font-size:16px">
+    <input type="email" id="pay-email" class="em-i" required autocomplete="email" inputmode="email" placeholder="you@company.com" style="width:100%;padding:12px 14px;margin:8px 0 12px;border-radius:8px;border:1px solid #666;background:#fff;color:#111;font-size:16px">
     <button type="button" class="btn" id="pay">Pay ₹999 &amp; Secure My Slot →</button>
     <div class="err" id="pay-err" aria-live="polite"></div>
     <div class="fine2">Secure payment by Razorpay · UPI, cards, netbanking · <span class="green">Full Refund</span> If It Doesn't Shift You.</div>
@@ -552,6 +566,10 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
       ev.preventDefault(); openLvl(a.dataset.cta);
     });
   });
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(){ openLvl(el.dataset.open); });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLvl(el.dataset.open); } });
+  });
   document.querySelectorAll('button[data-tier]').forEach(function(b){
     b.addEventListener('click',function(){ openLvl('price-'+b.dataset.tier,b.dataset.tier); });
   });
@@ -568,13 +586,15 @@ try{ clarity('set','funnel','diagnosis'); clarity('set','step','landing'); var _
 
   var emIn=document.getElementById('pay-email');
   try{ var dc=JSON.parse(localStorage.getItem('diag_ctx')||'{}'); if(dc.email&&!/@razorpay\.com$/i.test(dc.email)) emIn.value=dc.email; }catch(e){}
+  var icSent=false;
   pay.addEventListener('click',function(){
     var em=String(emIn.value||'').trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||/@razorpay\.com$/.test(em)){ err.textContent='Please enter a valid email. Your booking link goes there.'; emIn.focus(); return; }
+    var t0=tier();
+    if(!icSent){ icSent=true; track('InitiateCheckout',{content_name:'Diagnosis Call',value:t0,currency:'INR'}); ga('begin_checkout',{currency:'INR',value:t0,cta_location:cta}); }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||/@razorpay\.com$/.test(em)){ err.textContent='Please enter a valid email. Your booking link goes there.'; track('EmailBlocked',{empty:!em},true); try{clarity('event','email_blocked');}catch(e){} emIn.focus(); return; }
     try{ var c=JSON.parse(localStorage.getItem('diag_ctx')||'{}'); c.email=em; localStorage.setItem('diag_ctx',JSON.stringify(c)); }catch(e){}
     var t=tier(); busy(true); err.textContent='';
-    track('InitiateCheckout',{content_name:'Diagnosis Call',value:t,currency:'INR'});
-    ga('begin_checkout',{currency:'INR',value:t,cta_location:cta});
+    track('EmailOk',{value:t},true);
     Promise.all([
       fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tier:t,cta:cta,utm:utm,email:em})}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw j; return j; }); }),
       loadRzp()
