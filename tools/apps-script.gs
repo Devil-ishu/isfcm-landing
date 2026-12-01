@@ -107,6 +107,62 @@ function seenPid_(ss, tabName, pid) {
     .some(function (r) { return r[0] === pid; });
 }
 
+/**
+ * ONE-TIME CLEAN-UP — run by hand from the Apps Script editor (Run ▸ migratePurchasesOnce)
+ * after deploying this version. Copies every row from the old fallback tab
+ * "Other – purchase" into "Purchases", keeping only the FIRST row per payment id (pid)
+ * and skipping pids already in "Purchases". Rows without a pid are copied as-is.
+ * The old tab is NOT deleted: it is renamed "Other – purchase (migrated YYYY-MM-DD)"
+ * so nothing is lost and running this twice does nothing.
+ * Returns and logs { copied, skippedDuplicates, noPid }.
+ */
+function migratePurchasesOnce() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID)
+                            : SpreadsheetApp.getActiveSpreadsheet();
+    var oldSh = ss.getSheetByName('Other – purchase');
+    if (!oldSh || oldSh.getLastRow() < 2) { Logger.log('Nothing to migrate'); return { copied: 0 }; }
+
+    var vals = oldSh.getRange(1, 1, oldSh.getLastRow(), oldSh.getLastColumn()).getDisplayValues();
+    var head = vals[0].map(String);
+    var pidCol = head.indexOf('pid');
+
+    // pids already in Purchases
+    var seen = {};
+    var newSh = ss.getSheetByName(TABS.purchase);
+    if (newSh && newSh.getLastRow() > 1) {
+      var nh = newSh.getRange(1, 1, 1, newSh.getLastColumn()).getValues()[0].map(String);
+      var nc = nh.indexOf('pid') + 1;
+      if (nc) newSh.getRange(2, nc, newSh.getLastRow() - 1, 1).getDisplayValues()
+        .forEach(function (r) { if (r[0]) seen[r[0]] = true; });
+    }
+
+    var copied = 0, dup = 0, noPid = 0;
+    for (var i = 1; i < vals.length; i++) {
+      var row = {};
+      head.forEach(function (h, j) { if (h) row[h] = vals[i][j]; });
+      var pid = pidCol > -1 ? String(vals[i][pidCol]).trim() : '';
+      if (pid && seen[pid]) { dup++; continue; }
+      if (pid) seen[pid] = true; else noPid++;
+      row.form = 'purchase';
+      // submitted_at is "yyyy-MM-dd HH:mm" IST text; pin it to +05:30 so it isn't shifted.
+      if (/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(row.submitted_at || ''))
+        row.submitted_at = row.submitted_at.replace(' ', 'T') + ':00+05:30';
+      appendByHeader_(ss, TABS.purchase, row, LEAD_COLS);
+      copied++;
+    }
+    oldSh.setName('Other – purchase (migrated ' +
+      Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd') + ')');
+    var res = { copied: copied, skippedDuplicates: dup, noPid: noPid };
+    Logger.log(JSON.stringify(res));
+    return res;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /** Append one row, matching keys to header names; adds missing headers. */
 function appendByHeader_(ss, tabName, data, firstCols) {
   var sh = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
