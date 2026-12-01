@@ -1,3 +1,9 @@
+# Bio links (Instagram: go.isfcm.com/links · Facebook: go.isfcm.com/links/fb) -> /go/links/
+/links/fb         /go/links/?src=facebook   302
+/links/fb/        /go/links/?src=facebook   302
+/links            /go/links/                302
+/links/           /go/links/                302
+
 # Old funnel addresses -> the /go/ zone. Kept so any link already sent out
 # (Cal.id, Razorpay, WhatsApp, old ads) still lands. :splat keeps sub-paths.
 /diagnosis/*      /go/diagnosis/:splat   301
@@ -23,7 +29,7 @@
 
 # Old Wix addresses on isfcm.com -> new pages (for when isfcm.com points here)
 /training         /seminars/?utm_source=justdial&utm_medium=listing   301
-/gm-links         /links/               301
+/gm-links         /go/links/            301
 /1on1-call        /request-diagnosis/   301
 /istc-2026        /istc/                301
 /about            /gaurang-misra/       301

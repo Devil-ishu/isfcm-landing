@@ -1,8 +1,8 @@
 # Pages register
 
-_Written by `python3 tools/build.py` on 2026-11-15. Do not edit by hand; change the page headers instead._
+_Written by `python3 tools/build.py` on 2026-12-01. Do not edit by hand; change the page headers instead._
 
-**30 brand · 11 ads · 0 unlisted** · site not launched (nothing indexed) · base https://go.isfcm.com
+**29 brand · 12 ads · 0 unlisted** · site not launched (nothing indexed) · base https://go.isfcm.com
 
 | Zone | Address | For | Rules |
 |---|---|---|---|
@@ -32,7 +32,6 @@ _Written by `python3 tools/build.py` on 2026-11-15. Do not edit by hand; change 
 | /insights/why-the-best-prepared-person-loses-the-room/ | Why the best-prepared person loses the room | Linked from pages |  | live | src/pages/insight-prepared.html |
 | /insights/your-words-are-the-least-important-part/ | Your words are the least important part of what you say | Linked from pages |  | live | src/pages/insight-words.html |
 | /istc/ | ISTC entrance coaching | Footer | enquiry: istc | live | src/pages/istc.html |
-| /links/ | Gaurang Misra \| Links | Instagram and Facebook bio |  | live | src/pages/links.html |
 | /mentorship/ | One-to-one mentorship | Linked from pages | enquiry: mentorship | live | src/pages/mentorship.html |
 | /personality-development-chandigarh/ | Personality development for adults in Chandigarh | Google search, footer |  | live | src/pages/seo-personality.html |
 | /privacypolicy/ | Privacy policy | Footer |  | live | src/pages/privacy.html |
@@ -72,6 +71,12 @@ _Written by `python3 tools/build.py` on 2026-11-15. Do not edit by hand; change 
 | /go/diagnosis/prepare/ | Step 3 after booking: sends the buyer into the Influence Profile before the call. |  | live | go/diagnosis/prepare/index.html |
 | /go/diagnosis/done/ | Step 5: end of the diagnosis funnel: what happens next. |  | live | go/diagnosis/done/index.html |
 
+### links
+
+| Address | What it does | Takes | Status | Edit |
+|---|---|---|---|---|
+| /go/links/ | Link-in-bio for Gaurang's Instagram (go.isfcm.com/links) and Facebook (go.isfcm.com/links/fb). Design carried over from the Wix gm-links page. |  | live | go/links/index.html |
+
 ### profile
 
 | Address | What it does | Takes | Status | Edit |
@@ -85,6 +90,12 @@ None yet. Create one with `python3 tools/build.py new "name"`.
 ## Old addresses (redirect to the pages above)
 
 ```
+# Bio links (Instagram: go.isfcm.com/links · Facebook: go.isfcm.com/links/fb) -> /go/links/
+/links/fb         /go/links/?src=facebook   302
+/links/fb/        /go/links/?src=facebook   302
+/links            /go/links/                302
+/links/           /go/links/                302
+
 # Old funnel addresses -> the /go/ zone. Kept so any link already sent out
 # (Cal.id, Razorpay, WhatsApp, old ads) still lands. :splat keeps sub-paths.
 /diagnosis/*      /go/diagnosis/:splat   301
@@ -110,7 +121,7 @@ None yet. Create one with `python3 tools/build.py new "name"`.
 
 # Old Wix addresses on isfcm.com -> new pages (for when isfcm.com points here)
 /training         /seminars/?utm_source=justdial&utm_medium=listing   301
-/gm-links         /links/               301
+/gm-links         /go/links/            301
 /1on1-call        /request-diagnosis/   301
 /istc-2026        /istc/                301
 /about            /gaurang-misra/       301
