@@ -4,6 +4,10 @@
 /links            /go/links/                302
 /links/           /go/links/                302
 
+# DJ Sly booking page (her Instagram bio link: go.isfcm.com/sly)
+/sly              /go/sly/                302
+/sly/             /go/sly/                302
+
 # Old funnel addresses -> the /go/ zone. Kept so any link already sent out
 # (Cal.id, Razorpay, WhatsApp, old ads) still lands. :splat keeps sub-paths.
 /diagnosis/*      /go/diagnosis/:splat   301

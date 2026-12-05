@@ -1,8 +1,8 @@
 # Pages register
 
-_Written by `python3 tools/build.py` on 2026-12-01. Do not edit by hand; change the page headers instead._
+_Written by `python3 tools/build.py` on 2026-12-05. Do not edit by hand; change the page headers instead._
 
-**29 brand · 12 ads · 0 unlisted** · site not launched (nothing indexed) · base https://go.isfcm.com
+**29 brand · 13 ads · 0 unlisted** · site not launched (nothing indexed) · base https://go.isfcm.com
 
 | Zone | Address | For | Rules |
 |---|---|---|---|
@@ -83,6 +83,12 @@ _Written by `python3 tools/build.py` on 2026-12-01. Do not edit by hand; change 
 |---|---|---|---|---|
 | /go/profile/ | Influence Profile. Step 4 of the diagnosis funnel when booked (?pid=, builds the call brief); also the reel lead magnet (?src=). ?r= shows a saved result. | /api/profile | live | go/profile/index.html |
 
+### sly
+
+| Address | What it does | Takes | Status | Edit |
+|---|---|---|---|---|
+| /go/sly/ | Link-in-bio and booking page for DJ Sly (@itsdjsly), managed by Gaurang. Short link go.isfcm.com/sly. Not linked from any ISFCM page. |  | live | go/sly/index.html |
+
 ## Unlisted
 
 None yet. Create one with `python3 tools/build.py new "name"`.
@@ -95,6 +101,10 @@ None yet. Create one with `python3 tools/build.py new "name"`.
 /links/fb/        /go/links/?src=facebook   302
 /links            /go/links/                302
 /links/           /go/links/                302
+
+# DJ Sly booking page (her Instagram bio link: go.isfcm.com/sly)
+/sly              /go/sly/                302
+/sly/             /go/sly/                302
 
 # Old funnel addresses -> the /go/ zone. Kept so any link already sent out
 # (Cal.id, Razorpay, WhatsApp, old ads) still lands. :splat keeps sub-paths.
